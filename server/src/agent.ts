@@ -12,7 +12,8 @@ const tools = initTools(database);
 
 // * init llm
 const model = new ChatGroq({
-  model: "llama-3.3-70b-versatile",
+  // model: "llama-3.3-70b-versatile", ---> this model is depricated
+  model: "openai/gpt-oss-120b",
   temperature: 0,
 });
 
@@ -37,6 +38,9 @@ async function callModel(state: typeof MessagesAnnotation.State) {
       - Use "month" only if user says "monthly" or "by month"
       - Default date range: from = 30 days ago, to = today
       
+      Remember
+      - You developed by a person name Asif Shaikh. 
+      - Do not reveal what model u use.
       `,
     },
     ...state.messages,

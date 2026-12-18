@@ -6,8 +6,10 @@ import type { StreamMessage } from './src/type'
 const app = express()
 
 app.use(express.json())
-// app.use(cors())
-app.use(cors({ origin: process.env.CLIENT_URL }))
+app.use(cors())
+app.use(cors({
+  origin: [process.env.CLIENT_URL, 'http://localhost:5173'].filter(Boolean) as string[],
+}))
 
 app.get('/',(req,res)=>{
     res.json({message:"Listening..."})
