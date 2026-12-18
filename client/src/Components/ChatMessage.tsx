@@ -1,4 +1,5 @@
-import { BrainIcon, User, Wrench } from 'lucide-react';
+// import { BrainIcon, User, Wrench } from 'lucide-react';
+import { BrainIcon, User} from 'lucide-react';
 import type { StreamMessage } from '../type.ts';
 import { ExpenseChart } from './ExpenseChart.tsx';
 type Props = {
