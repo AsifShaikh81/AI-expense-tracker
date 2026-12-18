@@ -3,13 +3,14 @@ import { ChatInput } from "./ChatInput";
 import { ChatMessage } from "./ChatMessage";
 import { fetchEventSource } from "@microsoft/fetch-event-source";
 import type { StreamMessage } from "../type.ts";
-import { BadgeDollarSign, BrainCircuit, BrainCog, CircleDollarSign, PiggyBank } from "lucide-react";
+// import { BadgeDollarSign, BrainCircuit, BrainCog, CircleDollarSign, PiggyBank } from "lucide-react";
+import {CircleDollarSign,} from "lucide-react";
 
 
 export function ChatContainer() {
   const [messages, setMessages] = useState<StreamMessage[]>([]);
   const scrollref = useRef<HTMLDivElement>(null)
-
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
   useEffect(()=>{
   scrollref.current?.scrollIntoView({behavior:'smooth'})
   },[messages])
@@ -28,7 +29,7 @@ export function ChatContainer() {
           }
         ]
       })
-      await fetchEventSource("http://localhost:3000/chat", {
+      await fetchEventSource(`${API_URL}/chat`, {
         onmessage(ev) {
           // console.log(ev.event)
           // console.log(ev.data);
